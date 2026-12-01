@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AC Power Return — Laptop Auto Power On After AC Loss</title>
+  <meta name="description" content="Auto-start a shut-down HP OMEN laptop when AC power returns, with the battery installed. One-line Windows setup, optional low-battery shutdown and an experimental Linux ACPI helper.">
+  <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AC Power Return — Laptop Auto Power On After AC Loss">
+  <meta property="og:description" content="Cold boot your HP OMEN after reconnecting AC power. Open-source UEFI helper with one-line Windows setup.">
+  <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AC Power Return","description":"Laptop cold boot after AC power returns, with the battery installed.","url":"https://thesatchel.github.io/ac-power-return/","downloadUrl":"https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0","operatingSystem":"Windows, Linux","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    :root{color-scheme:light;--ink:#182822;--sub:#455751;--accent:#006348;--line:#cddad3;--code:#e8f0eb}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f7faf8;font:1rem/1.7 system-ui,sans-serif}
+    main{max-width:800px;margin:auto;padding:clamp(1.5rem,6vw,5rem) 1.3rem}
+    h1{font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:-.06em;line-height:1.05;margin:0 0 .7rem}
+    h2{font-size:1.38rem;margin:2.1rem 0 .45rem}p{margin:.6rem 0;color:var(--sub)}
+    a{color:var(--accent);text-underline-offset:.22em}nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin:1.3rem 0 2rem}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);padding:1rem;border-radius:.65rem;font-size:.85rem}
+    button{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:.45rem;background:white;padding:.25rem .75rem;cursor:pointer}
+    .footer{padding-top:1.2rem;border-top:1px solid var(--line);margin-top:2rem}
+  </style>
+</head>
+<body>
+<main>
+  <h1>AC Power Return</h1>
+  <p>Automatically cold boot a powered-off laptop when AC power returns, with the battery still attached.</p>
+  <nav aria-label="Project links">
+    <a href="https://github.com/TheSatchel/ac-power-return">Source and compatibility</a>
+    <a href="https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0">Download v0.1.0</a>
+    <a href="https://github.com/TheSatchel/ac-power-return/blob/main/README.zh-CN.md" lang="zh-CN">简体中文</a>
+  </nav>
+  <h2>Install on Windows</h2>
+  <p>Open 64-bit Windows PowerShell as Administrator. The command below checks the download against the release checksum before running it.</p>
+  <pre><code id="install">&amp; { param([int]$BatteryPercent=0) $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; &amp; ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }</code></pre>
+  <button id="copy" type="button" hidden>Copy install command</button>
+  <p>Use the desktop shortcut to shut down on battery and arm the next AC power-on. Append <code>-BatteryPercent 20</code> to opt into automatic shutdown on battery.</p>
+  <h2>Hardware compatibility</h2>
+  <p>Cold boot was demonstrated on an HP OMEN 17-ck1007TX with motherboard 8A1A, BIOS F.19 and Windows 10 x64. Windows 11 is unverified. Linux has an experimental helper for systems whose firmware declares AC-conditional S5 wake. Other Windows models can use the read-only compatibility probe.</p>
+  <h2>How it works</h2>
+  <p>The Windows helper uses a one-time UEFI boot to arm an ACPI wake timer and enter S5. The timer waits for AC, so the next boot starts a fresh operating-system session. The OEM BIOS and embedded controller firmware stay installed.</p>
+  <p class="footer"><a href="https://github.com/TheSatchel/ac-power-return/issues">Report a compatibility result</a></p>
+</main>
+<script>
+  const copy = document.getElementById('copy');
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(document.getElementById('install').textContent);
+      copy.textContent = 'Copied';
+    });
+  }
+</script>
+</body>
+</html>
