@@ -19,6 +19,17 @@ $install = [regex]::Match($readme, '(?m)^& \{ param\([^\r\n]+$').Value
 if (!$install) { throw 'The one-line installer is missing.' }
 $null = Assert-Parse "$install -BatteryPercent 20" 'README install command'
 
+$fakeInstaller = 'param([int]$BatteryPercent = 0) Write-Output $BatteryPercent'
+$sha = [Security.Cryptography.SHA256]::Create()
+try { $fakeHash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($fakeInstaller))).Replace('-','') }
+finally { $sha.Dispose() }
+function Invoke-WebRequest([string]$Uri, [switch]$UseBasicParsing, [string]$OutFile) {
+    [IO.File]::WriteAllText($OutFile, $fakeInstaller, [Text.UTF8Encoding]::new($false))
+}
+$testCommand = [regex]::Replace($install, '(?<=Hash -ne '')[A-F0-9]{64}', $fakeHash)
+if ((& ([scriptblock]::Create($testCommand))) -ne 0) { throw 'Default installer option failed.' }
+if ((& ([scriptblock]::Create("$testCommand -BatteryPercent 20"))) -ne 20) { throw 'BatteryPercent forwarding failed.' }
+
 $watch = [IO.File]::ReadAllText((Join-Path $root 'windows/Watch-Battery.ps1'))
 $tree = Assert-Parse $watch 'battery monitor'
 $function = $tree.Find({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-ShouldShutDown'}, $false)
