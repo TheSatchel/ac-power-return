@@ -1,8 +1,8 @@
-# AC Power Return
+# AC Power Return — Laptop Auto Power On After AC Loss
 
 **Cold boot a powered-off laptop when AC power returns, with the battery still attached.** AC Power Return uses an ACPI wake alarm that waits for the return of mains power. The Windows helper was developed for the HP OMEN 17, where the existing Restore on AC Power Loss / State After G3 setting did not start the laptop after a normal shutdown with the battery connected.
 
-[Windows installation](#windows-one-line-install) · [Hardware compatibility](#compatibility) · [Linux](#linux-experimental) · [简体中文](README.zh-CN.md) · [Project site](https://thesatchel.github.io/ac-power-return/)
+[Windows installation](#windows-one-line-install) · [Hardware compatibility](#compatibility) · [Linux installation](#linux-one-line-install-experimental) · [简体中文](README.zh-CN.md) · [Project site](https://thesatchel.github.io/ac-power-return/)
 
 ## Windows one-line install
 
@@ -29,6 +29,28 @@ To arm the next cold boot manually:
 
 Use the shortcut whenever you want to arm the next AC power-on. A regular Windows shutdown does not arm it. When a low-battery threshold is enabled, the monitor uses the same startup helper automatically while running on battery.
 
+## Linux one-line install (experimental)
+
+Run this command from your Linux user account. The installer checks SHA-256 and places the helper in `~/.local/bin`.
+
+```bash
+curl -fsSL https://thesatchel.github.io/ac-power-return/install.sh | bash
+```
+
+Check whether the firmware advertises **AC power-on from S5 (soft off)**:
+
+```bash
+~/.local/bin/ac-power-return probe
+```
+
+If the probe reports `AC-and-DC-timers=1` and `S5-on-AC=1`, save your work, unplug the charger, then arm the wake timer and shut down:
+
+```bash
+sudo ~/.local/bin/ac-power-return arm && sudo systemctl poweroff
+```
+
+Reconnect AC after shutdown and check whether the system cold boots. If you decide to stay in the current session, `sudo ~/.local/bin/ac-power-return cancel` disarms the timer. Firmware or the OS shutdown path can clear the alarm. Linux cold boot still needs verification on the target hardware.
+
 ## Compatibility
 
 | System | Status |
@@ -39,16 +61,6 @@ Use the shortcut whenever you want to arm the next AC power-on. A regular Window
 | Linux with ACPI Time and Alarm and separately advertised AC/DC timers plus S5-on-AC support | Experimental. Uses the kernel's ACPI Time and Alarm interface. Requires validation on the target device. |
 
 The Windows UEFI application is unsigned. The installer only supports the tested firmware profile and checks the existing boot policy and system volume encryption. It does not change Secure Boot or BitLocker settings. The known HP profile is board- and revision-specific because it programs the Intel PCH using that board's ACPI tables.
-
-### Linux (experimental)
-
-Run `bash linux/ac-power-return.sh probe` to check the kernel-reported capability. Only use the arm command on a machine that reports `AC-and-DC-timers=1` and `S5-on-AC=1`.
-
-```bash
-sudo ./linux/ac-power-return.sh arm && sudo systemctl poweroff
-```
-
-Run it on battery after saving your work. Reconnect AC only after shutdown. If you decide to stay in the current Linux session, `sudo ./linux/ac-power-return.sh cancel` disarms the timer. Firmware or the OS shutdown path can clear the alarm, so a positive probe is not a guarantee of a successful cold boot.
 
 ## How it works
 

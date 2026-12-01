@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>笔记本断电后来电自动开机 | AC Power Return</title>
+  <meta name="description" content="笔记本保留电池，完全关机后接上充电器即可自动冷启动。提供 HP OMEN 暗影精灵的 Windows 一行安装、20% 电量自动关机和 Linux ACPI 实验支持。">
+  <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/zh-cn/">
+  <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/">
+  <link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AC Power Return">
+  <meta property="og:title" content="笔记本断电后来电自动开机 | AC Power Return">
+  <meta property="og:description" content="保留电池，让完全关机的 HP OMEN 暗影精灵在恢复供电时自动启动。支持 Windows 一行安装，也提供 Linux ACPI 实验入口。">
+  <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/zh-cn/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../copy.js" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AC Power Return","description":"保留电池，让完全关机的笔记本在恢复交流供电后自动冷启动。","url":"https://thesatchel.github.io/ac-power-return/zh-cn/","downloadUrl":"https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0","operatingSystem":"Windows, Linux","inLanguage":"zh-CN","softwareVersion":"0.1.0","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+</head>
+<body>
+<main>
+  <h1>笔记本断电后来电自动开机</h1>
+  <p>AC Power Return 在电池供电时设置来电唤醒并关机。恢复交流供电后，笔记本会自行冷启动。</p>
+  <nav aria-label="项目链接">
+    <a href="#windows">Windows 安装</a>
+    <a href="#linux">Linux 安装</a>
+    <a href="https://github.com/TheSatchel/ac-power-return/blob/main/README.zh-CN.md">完整说明</a>
+    <a href="../" lang="en">English</a>
+  </nav>
+  <section id="windows">
+    <h2>Windows 一行安装</h2>
+    <p>以管理员身份打开 64 位 Windows PowerShell。引导脚本会核对发行安装器的 SHA-256。</p>
+    <pre><code id="windows-install">irm https://thesatchel.github.io/ac-power-return/install.ps1 | iex</code></pre>
+    <button type="button" data-copy="windows-install" data-copied="已复制" data-manual="请选择命令复制" hidden>复制 Windows 命令</button>
+    <p>拔下充电器后，通过桌面快捷方式关机，即可让下一次接电触发开机。需要电池降到 20% 时自动关机，改用下面这行。</p>
+    <pre><code>&amp; ([scriptblock]::Create((irm https://thesatchel.github.io/ac-power-return/install.ps1))) -BatteryPercent 20</code></pre>
+  </section>
+  <section id="linux">
+    <h2>Linux 一行安装（实验支持）</h2>
+    <p>用普通用户运行。安装器核对 SHA-256 后，把命令放到 <code>~/.local/bin</code>。</p>
+    <pre><code id="linux-install">curl -fsSL https://thesatchel.github.io/ac-power-return/install.sh | bash</code></pre>
+    <button type="button" data-copy="linux-install" data-copied="已复制" data-manual="请选择命令复制" hidden>复制 Linux 命令</button>
+    <p>运行 <code>~/.local/bin/ac-power-return probe</code>，确认固件是否声明支持独立的 AC/DC 计时器和 S5 交流唤醒。成功探测后，可在关机前设置来电唤醒。实际能否冷启动，需要在目标机器上验证。</p>
+    <p><a href="https://github.com/TheSatchel/ac-power-return/blob/main/README.zh-CN.md#linux-一行安装实验支持">查看 Linux 检测和关机命令</a></p>
+  </section>
+  <section id="compatibility">
+    <h2>HP OMEN 暗影精灵和其他笔记本的兼容性</h2>
+    <p>已在 HP OMEN 17‑ck1007TX 上实测接电冷启动，主板为 8A1A，BIOS 为 F.19，系统为 Windows 10 x64。Windows 11 尚未实测。其他 Windows 机型可以运行只读检测。</p>
+    <p>Windows 版在关机前通过一次性 UEFI 启动设置唤醒计时器，然后进入 S5。笔记本保留电池，原厂 BIOS 和 EC 固件继续使用。BIOS 中的「恢复供电自动开机」或 State After G3 通常适用于主板完全掉电后复电的情况。</p>
+  </section>
+  <p class="footer"><a href="https://github.com/TheSatchel/ac-power-return/issues">提交机型和兼容性结果</a></p>
+</main>
+</body>
+</html>
