@@ -16,11 +16,18 @@
   <meta property="og:title" content="笔记本断电后来电自动开机 | AC Power Return">
   <meta property="og:description" content="保留电池，让完全关机的 HP OMEN 暗影精灵在恢复供电时自动启动。支持 Windows 一行安装，也提供 Linux ACPI 实验入口。">
   <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/zh-cn/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="保留电池的笔记本接回交流供电示意图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta name="twitter:image:alt" content="保留电池的笔记本接回交流供电示意图">
   <link rel="stylesheet" href="../site.css">
   <script src="../copy.js" defer></script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AC Power Return","description":"保留电池，让完全关机的笔记本在恢复交流供电后自动冷启动。","url":"https://thesatchel.github.io/ac-power-return/zh-cn/","downloadUrl":"https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0","operatingSystem":"Windows, Linux","inLanguage":"zh-CN","softwareVersion":"0.1.0","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AC Power Return","description":"保留电池，让完全关机的笔记本在恢复交流供电后自动冷启动。","url":"https://thesatchel.github.io/ac-power-return/zh-cn/","downloadUrl":"https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0","operatingSystem":"Windows, Linux","inLanguage":"zh-CN","softwareVersion":"0.1.0","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png","mainEntityOfPage":"https://thesatchel.github.io/ac-power-return/zh-cn/"}
   </script>
 </head>
 <body>
@@ -53,6 +60,7 @@
     <h2>HP OMEN 暗影精灵和其他笔记本的兼容性</h2>
     <p>已在 HP OMEN 17‑ck1007TX 上实测接电冷启动，主板为 8A1A，BIOS 为 F.19，系统为 Windows 10 x64。Windows 11 尚未实测。其他 Windows 机型可以运行只读检测。</p>
     <p>Windows 版在关机前通过一次性 UEFI 启动设置唤醒计时器，然后进入 S5。笔记本保留电池，原厂 BIOS 和 EC 固件继续使用。BIOS 中的「恢复供电自动开机」或 State After G3 通常适用于主板完全掉电后复电的情况。</p>
+    <p><a href="compatibility/">HP OMEN 17 实测配置、对照结果与复现步骤</a></p>
   </section>
   <p><a href="guide/">笔记本来电不自动开机的排查指南</a></p>
   <p class="footer"><a href="https://github.com/TheSatchel/ac-power-return/issues">提交机型和兼容性结果</a></p>

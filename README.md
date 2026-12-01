@@ -53,6 +53,8 @@ Reconnect AC after shutdown and check whether the system cold boots. If you deci
 
 ## Compatibility
 
+[HP OMEN 17 hardware test and reproduction steps](https://thesatchel.github.io/ac-power-return/compatibility/)
+
 | System | Status |
 | --- | --- |
 | HP OMEN 17‑ck1007TX, board `8A1A`, BIOS `F.19`, Windows 10 x64 | Core cold-boot method verified on hardware. The public installer is a separate package. |

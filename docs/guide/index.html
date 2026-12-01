@@ -13,7 +13,18 @@
   <meta property="og:title" content="Laptop Won't Turn On After AC Power Returns">
   <meta property="og:description" content="Check S5, G3, and ACPI wake support when a laptop stays off after AC returns.">
   <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/guide/">
+  <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustration of a laptop with its battery installed starting when AC power returns">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta name="twitter:image:alt" content="Illustration of a laptop with its battery installed starting when AC power returns">
   <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Laptop won't turn on after AC power returns","image":"https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png","url":"https://thesatchel.github.io/ac-power-return/guide/","inLanguage":"en","mainEntityOfPage":"https://thesatchel.github.io/ac-power-return/guide/","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"TheSatchel","url":"https://github.com/TheSatchel"}}
+  </script>
 </head>
 <body>
 <main>
@@ -42,6 +53,7 @@
 
   <h2>Linux ACPI wake alarm</h2>
   <p>The Linux helper uses the kernel's ACPI Time and Alarm device. Run <code>~/.local/bin/ac-power-return probe</code>. Continue only if one device reports both <code>AC-and-DC-timers=1</code> and <code>S5-on-AC=1</code>. On that machine, arm the timer on battery, power off, and test whether reconnecting AC causes a cold boot. A driver or firmware shutdown path can clear the alarm. <a href="../#linux">Install the Linux helper</a> · <a href="https://www.kernel.org/doc/html/latest/admin-guide/abi-testing.html#abi-sys-bus-platform-devices-acpi000e-00-caps">Linux ACPI TAD reference</a></p>
+  <p class="footer"><a href="../compatibility/">See the HP OMEN 17 cold-boot test results</a></p>
 </main>
 </body>
 </html>

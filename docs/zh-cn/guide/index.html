@@ -13,7 +13,18 @@
   <meta property="og:title" content="笔记本来电不自动开机怎么排查">
   <meta property="og:description" content="检查电池留在机内时，笔记本关机后重新接电为什么不启动。">
   <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/zh-cn/guide/">
+  <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="保留电池的笔记本接回交流供电示意图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta name="twitter:image:alt" content="保留电池的笔记本接回交流供电示意图">
   <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"笔记本来电不自动开机怎么排查","image":"https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png","url":"https://thesatchel.github.io/ac-power-return/zh-cn/guide/","inLanguage":"zh-CN","mainEntityOfPage":"https://thesatchel.github.io/ac-power-return/zh-cn/guide/","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"TheSatchel","url":"https://github.com/TheSatchel"}}
+  </script>
 </head>
 <body>
 <main>
@@ -42,6 +53,7 @@
 
   <h2>Linux 怎么检查 ACPI 来电唤醒</h2>
   <p>安装后运行 <code>~/.local/bin/ac-power-return probe</code>。只有设备同时声明 <code>AC-and-DC-timers=1</code> 和 <code>S5-on-AC=1</code>，才使用实验入口。关机时内核或固件可能清除唤醒计时器，即使检测到支持，也需要在目标机器上验证。<a href="../#linux">Linux 一行安装</a> · <a href="https://www.kernel.org/doc/html/latest/admin-guide/abi-testing.html#abi-sys-bus-platform-devices-acpi000e-00-caps">Linux ACPI 接口说明</a></p>
+  <p class="footer"><a href="../compatibility/">查看 HP OMEN 17 的来电冷启动对照</a></p>
 </main>
 </body>
 </html>

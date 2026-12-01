@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HP OMEN 17 Auto Power On After AC Loss | 8A1A Test</title>
+  <meta name="description" content="Test results for HP OMEN 17-ck1007TX, motherboard 8A1A and BIOS F.19. See the cold-boot comparison, how to reproduce it, and how other Windows and Linux systems are checked.">
+  <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/compatibility/">
+  <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/compatibility/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/">
+  <link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/compatibility/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HP OMEN 17 Auto Power On After AC Loss">
+  <meta property="og:description" content="A cold-boot comparison on HP OMEN 17-ck1007TX, board 8A1A and BIOS F.19.">
+  <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/compatibility/">
+  <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustration of a laptop with its battery installed starting when AC power returns">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta name="twitter:image:alt" content="Illustration of a laptop with its battery installed starting when AC power returns">
+  <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"HP OMEN 17 AC power-on test results","image":"https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png","url":"https://thesatchel.github.io/ac-power-return/compatibility/","inLanguage":"en","mainEntityOfPage":"https://thesatchel.github.io/ac-power-return/compatibility/","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"TheSatchel","url":"https://github.com/TheSatchel"}}
+  </script>
+</head>
+<body>
+<main>
+  <h1>HP OMEN 17 AC power-on test results</h1>
+  <p>On an HP OMEN 17‑ck1007TX with its battery connected, the laptop stayed off after a normal S5 shutdown. It cold-booted when AC returned after the UEFI helper armed an ACPI alarm.</p>
+  <nav aria-label="Compatibility page links">
+    <a href="../">Installation</a>
+    <a href="../guide/">Troubleshooting</a>
+    <a href="../zh-cn/compatibility/" lang="zh-CN">简体中文</a>
+  </nav>
+
+  <h2>Tested hardware and setup</h2>
+  <dl class="facts">
+    <dt>Laptop</dt><dd>HP OMEN 17‑ck1007TX</dd>
+    <dt>System board</dt><dd><code>8A1A</code></dd>
+    <dt>Firmware</dt><dd>HP BIOS <code>F.19</code>, embedded controller <code>33.21</code></dd>
+    <dt>Operating system</dt><dd>Windows 10 x64</dd>
+    <dt>Power configuration</dt><dd>Battery connected, charger disconnected before shutdown, <code>State After G3 = S0</code></dd>
+  </dl>
+
+  <h2>What happened when the charger was reconnected</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Shutdown method</th><th scope="col">Observed result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Normal S5 full shutdown</th><td>The laptop stayed off for at least one minute after reconnecting AC. It booted when the power button was pressed.</td></tr>
+        <tr><th scope="row">S5 with the ACPI alarm armed</th><td>The UEFI helper recorded the armed alarm. Reconnecting the charger started the laptop. The Windows boot log recorded a cold start.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reproduce the comparison</h2>
+  <ol>
+    <li>Save your work and note the Windows startup time. Keep the battery connected and unplug the charger.</li>
+    <li>Test ordinary full shutdown with <code>shutdown.exe /s /t 0</code>. Reconnect AC after the power light goes out. Leave the lid in the same position and do not press the power button.</li>
+    <li>With the matching hardware profile, repeat using the <strong>AC Power Return - Shut Down</strong> shortcut. Leave AC disconnected for at least 15 seconds after shutdown, then reconnect it.</li>
+    <li>After startup, run the command below to compare the startup time.</li>
+  </ol>
+  <pre><code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code></pre>
+  <p>The physical cold-boot test used the UEFI helper on the matching hardware. The public installer and the automatic battery-threshold trigger have separate software checks. <a href="https://github.com/TheSatchel/ac-power-return/actions/workflows/checks.yml">Public test results</a></p>
+
+  <h2>Other BIOS versions, Windows 11 and Linux</h2>
+  <p>The Windows installer accepts board <code>8A1A</code> and BIOS <code>F.19</code>. Windows 11 on that profile still needs a hardware test. Other Windows boards and BIOS versions can use the read-only probe. <a href="https://github.com/TheSatchel/ac-power-return/blob/main/windows/Get-AcPowerReturnSupport.ps1">Windows compatibility probe</a></p>
+  <p>On Linux, the experimental helper checks for an ACPI Time and Alarm device that advertises separate AC/DC timers and S5 wake on AC. A positive probe is a firmware capability report. The cold boot needs to be tested separately. <a href="../#linux">Linux installation and probe</a></p>
+
+  <figure class="power-illustration">
+    <img src="../assets/laptop-ac-power-return.png" width="1200" height="630" loading="lazy" alt="Illustration of a laptop connected to a charger, with the battery still installed">
+    <figcaption>Illustration of the test setup.</figcaption>
+  </figure>
+  <p class="footer"><a href="https://github.com/TheSatchel/ac-power-return/issues/new">Report a hardware test result</a></p>
+</main>
+</body>
+</html>

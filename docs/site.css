@@ -9,3 +9,8 @@ button{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:
 .footer{padding-top:1.2rem;border-top:1px solid var(--line);margin-top:2rem}
 html:lang(zh-CN) h1{letter-spacing:-.025em;line-height:1.18}
 section{scroll-margin-top:2rem}
+.facts{display:grid;grid-template-columns:minmax(7rem,auto) 1fr;gap:.35rem 1rem;margin:1rem 0}
+.facts dt{font-weight:650}.facts dd{margin:0;color:var(--sub)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);text-align:start;vertical-align:top;padding:.6rem .65rem}thead{background:var(--code)}
+.power-illustration{margin:2rem 0}.power-illustration img{display:block;width:100%;height:auto;border-radius:.65rem}
+.power-illustration figcaption{font-size:.9rem;color:var(--sub)}

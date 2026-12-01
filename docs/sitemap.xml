@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/guide/" />
   </url>
+  <url>
+    <loc>https://thesatchel.github.io/ac-power-return/compatibility/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/compatibility/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/compatibility/" />
+  </url>
+  <url>
+    <loc>https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/compatibility/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/compatibility/" />
+  </url>
 </urlset>

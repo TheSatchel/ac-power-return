@@ -46,6 +46,8 @@ sudo ~/.local/bin/ac-power-return arm && sudo systemctl poweroff
 
 ## 支持范围
 
+[HP OMEN 17 来电启动实测与复现步骤](https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/)
+
 - **有实机冷启动记录**：HP OMEN 17-ck1007TX，主板 8A1A，BIOS F.19，Windows 10 x64。
 - **待实机验证**：同板同 BIOS 的 Windows 11 x64，以及 GitHub 发布版的一行安装端到端流程。
 - **Windows 其他机型**：提供[只读兼容性检测](windows/Get-AcPowerReturnSupport.ps1)，发行版不向其他机型写入硬件配置。

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>惠普暗影精灵 17 来电自动开机实测 | 8A1A / F.19</title>
+  <meta name="description" content="HP OMEN 17-ck1007TX 保留电池来电自动开机实测。了解 8A1A 主板、F.19 BIOS 的完整关机对照、复现步骤，以及 Windows 和 Linux 兼容性。">
+  <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/">
+  <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/compatibility/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/">
+  <link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/compatibility/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="惠普暗影精灵 17 来电自动开机实测">
+  <meta property="og:description" content="HP OMEN 17-ck1007TX、8A1A 主板和 F.19 BIOS 的 S5 接电冷启动对照。">
+  <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/">
+  <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="保留电池的笔记本接回交流供电示意图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta name="twitter:image:alt" content="保留电池的笔记本接回交流供电示意图">
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"惠普暗影精灵 17 来电自动开机实测","image":"https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png","url":"https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/","inLanguage":"zh-CN","mainEntityOfPage":"https://thesatchel.github.io/ac-power-return/zh-cn/compatibility/","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"TheSatchel","url":"https://github.com/TheSatchel"}}
+  </script>
+</head>
+<body>
+<main>
+  <h1>惠普暗影精灵 17 来电自动开机实测</h1>
+  <p>实测机器是 HP OMEN 17‑ck1007TX，内置电池一直连接。普通 S5 关机后插电，电脑保持关机。先用 UEFI 程序设置交流电唤醒计时器，再做 S5 关机，接回充电器后成功冷启动。</p>
+  <nav aria-label="实测页面链接">
+    <a href="../">安装说明</a>
+    <a href="../guide/">来电不开机排查</a>
+    <a href="../../compatibility/" lang="en">English</a>
+  </nav>
+
+  <h2>实测的机器和设置</h2>
+  <dl class="facts">
+    <dt>机型</dt><dd>HP OMEN 17‑ck1007TX</dd>
+    <dt>主板</dt><dd><code>8A1A</code></dd>
+    <dt>固件</dt><dd>惠普 BIOS <code>F.19</code>，嵌入式控制器 <code>33.21</code></dd>
+    <dt>系统</dt><dd>Windows 10 x64</dd>
+    <dt>供电</dt><dd>保留电池，关机前拔掉充电器，<code>State After G3 = S0</code></dd>
+  </dl>
+
+  <h2>接回充电器后的对照结果</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">关机方式</th><th scope="col">实测结果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">普通 S5 完整关机</th><td>接回充电器至少一分钟仍未启动。按下电源键后才开机。</td></tr>
+        <tr><th scope="row">设置交流电唤醒计时器后进入 S5</th><td>UEFI 程序留下了计时器已启用的记录。接回充电器后自动开机，Windows 启动日志记录了冷启动。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>如何复现</h2>
+  <ol>
+    <li>保存工作并记录 Windows 的启动时间。保留电池，拔掉充电器。</li>
+    <li>运行 <code>shutdown.exe /s /t 0</code> 完整关机。等电源灯熄灭后只插回充电器，盖子保持原样，不按电源键。</li>
+    <li>如果主板和 BIOS 匹配，用桌面的 <strong>AC Power Return - Shut Down</strong> 快捷方式再测一次。这次关机后等至少 15 秒，再接回充电器。</li>
+    <li>进入 Windows 后，检查启动时间是否更新。</li>
+  </ol>
+  <pre><code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code></pre>
+  <p>实机冷启动用的是匹配这块主板的 UEFI 程序。公开安装包和低电量触发条件另有软件检查。<a href="https://github.com/TheSatchel/ac-power-return/actions/workflows/checks.yml">查看自动检查</a></p>
+
+  <h2>其他 BIOS、Windows 11 和 Linux</h2>
+  <p>Windows 安装器目前接受 <code>8A1A</code> 主板和 <code>F.19</code> BIOS。这个配置上的 Windows 11 来电启动还需实测。其他机型可以先运行只读探测。<a href="https://github.com/TheSatchel/ac-power-return/blob/main/windows/Get-AcPowerReturnSupport.ps1">Windows 只读兼容性检测</a></p>
+  <p>Linux 实验入口会检查固件是否声明有独立的 AC/DC 计时器，以及 S5 交流唤醒能力。探测到这两个能力后，仍需在本机做接电冷启动验证。<a href="../#linux">Linux 安装与探测</a></p>
+
+  <figure class="power-illustration">
+    <img src="../../assets/laptop-ac-power-return.png" width="1200" height="630" loading="lazy" alt="保留电池的笔记本接入交流适配器示意图">
+    <figcaption>来电启动测试接线示意。</figcaption>
+  </figure>
+  <p class="footer"><a href="https://github.com/TheSatchel/ac-power-return/issues/new">提交机型和实测结果</a></p>
+</main>
+</body>
+</html>

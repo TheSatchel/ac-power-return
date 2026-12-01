@@ -16,11 +16,18 @@
   <meta property="og:title" content="Laptop Auto Power On After AC Loss | AC Power Return">
   <meta property="og:description" content="Restore AC power to cold boot a shut-down HP OMEN laptop. One-line Windows setup and experimental Linux support.">
   <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustration of a laptop with its battery installed starting when AC power returns">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
+  <meta name="twitter:image:alt" content="Illustration of a laptop with its battery installed starting when AC power returns">
   <link rel="stylesheet" href="site.css">
   <script src="copy.js" defer></script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AC Power Return","description":"Open-source tool to cold boot a shut-down laptop when AC power returns, with its battery installed.","url":"https://thesatchel.github.io/ac-power-return/","downloadUrl":"https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0","operatingSystem":"Windows, Linux","inLanguage":"en","softwareVersion":"0.1.0","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AC Power Return","description":"Open-source tool to cold boot a shut-down laptop when AC power returns, with its battery installed.","url":"https://thesatchel.github.io/ac-power-return/","downloadUrl":"https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0","operatingSystem":"Windows, Linux","inLanguage":"en","softwareVersion":"0.1.0","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png","mainEntityOfPage":"https://thesatchel.github.io/ac-power-return/"}
   </script>
 </head>
 <body>
@@ -53,6 +60,7 @@
     <h2>HP OMEN and other laptop compatibility</h2>
     <p>Cold boot was demonstrated on an HP OMEN 17-ck1007TX with motherboard 8A1A, BIOS F.19 and Windows 10 x64. Windows 11 is unverified. Other Windows models have a read-only compatibility probe.</p>
     <p>The Windows helper uses a one-time UEFI boot to arm an ACPI wake timer and enter S5. This works with the battery attached. A BIOS setting called Restore on AC Power Loss or State After G3 may only apply after the board has fully lost standby power.</p>
+    <p><a href="compatibility/">HP OMEN 17 tested configuration, results, and reproduction steps</a></p>
   </section>
   <p><a href="guide/">Why a laptop stays off after AC returns</a></p>
   <p class="footer"><a href="https://github.com/TheSatchel/ac-power-return/issues">Report a compatibility result</a></p>
