@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>笔记本断电后来电自动开机 | AC Power Return</title>
-  <meta name="description" content="笔记本保留电池，完全关机后接上充电器即可自动冷启动。提供 HP OMEN 暗影精灵的 Windows 一行安装、20% 电量自动关机和 Linux ACPI 实验支持。">
+  <title>笔记本来电自启 | Windows 和 Linux 插电自动开机</title>
+  <meta name="description" content="笔记本关机后如何插电自动开机？先检查 BIOS 和固件支持。提供 HP OMEN 暗影精灵来电自启实测、Windows 安装和 Linux 兼容性检测。">
   <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/zh-cn/">
   <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/">
   <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="AC Power Return">
-  <meta property="og:title" content="笔记本断电后来电自动开机 | AC Power Return">
+  <meta property="og:title" content="笔记本来电自启 | Windows 和 Linux 插电自动开机">
   <meta property="og:description" content="保留电池，让完全关机的 HP OMEN 暗影精灵在恢复供电时自动启动。支持 Windows 一行安装，也提供 Linux ACPI 实验入口。">
   <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/zh-cn/">
   <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
@@ -32,14 +32,22 @@
 </head>
 <body>
 <main>
-  <h1>笔记本断电后来电自动开机</h1>
-  <p>AC Power Return 在电池供电时设置来电唤醒并关机。恢复交流供电后，笔记本会自行冷启动。</p>
+  <h1>笔记本来电自启</h1>
+  <p>在支持的笔记本上，关机前设置交流唤醒，来电后就能自动冷启动。电池可以保留。AC Power Return 已在 HP OMEN 暗影精灵 17 的指定配置上实测。</p>
   <nav aria-label="项目链接">
     <a href="#windows">Windows 安装</a>
     <a href="#linux">Linux 安装</a>
     <a href="https://github.com/TheSatchel/ac-power-return/blob/main/README.zh-CN.md">完整说明</a>
     <a href="../" lang="en">English</a>
   </nav>
+  <section id="setup">
+    <h2>笔记本插电自动开机怎么设置</h2>
+    <ol>
+      <li>先查机型的 BIOS 手册。如果有 <strong>Power On When AC Detected</strong>，优先试原厂的插电开机设置。</li>
+      <li>如果只有 <strong>State After G3</strong>，保留电池做一次完整关机，再只插回充电器。电池仍给主板供电时，恢复交流电可能不会触发 G3 复电启动。</li>
+      <li>接电仍不开机时，核对 <a href="compatibility/">Windows 实测机型与 BIOS</a>，或先做 <a href="#linux">Linux ACPI 唤醒检测</a>。不同固件的支持范围会不同。</li>
+    </ol>
+  </section>
   <section id="windows">
     <h2>Windows 一行安装</h2>
     <p>以管理员身份打开 64 位 Windows PowerShell。引导脚本会核对发行安装器的 SHA-256。</p>

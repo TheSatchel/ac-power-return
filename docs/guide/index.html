@@ -48,6 +48,9 @@
   </ol>
   <p>For a Windows check after reconnecting, compare the startup time before and after the test with <code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code>. A new startup time, together with a test in which AC was the only trigger, helps establish the result. <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail">Full shutdown on Windows</a></p>
 
+  <h2>What if the battery runs out during an outage?</h2>
+  <p>The wake alarm needs standby power. If the battery runs out and the board enters G3, what happens when power returns depends on the manufacturer’s firmware policy. A low-battery shutdown can arm the alarm and leave some battery capacity for standby. How long it lasts depends on the laptop and the battery.</p>
+
   <h2>HP OMEN 17 and Windows</h2>
   <p>On the tested HP OMEN 17-ck1007TX, board 8A1A with BIOS F.19, restoring AC after an ordinary S5 shutdown left the laptop off. It cold-booted after an ACPI alarm was armed before entering S5. Use the desktop shortcut for that shutdown path. The same board and firmware are required by the current Windows installer. <a href="../#windows">Install the Windows helper</a> · <a href="https://github.com/TheSatchel/ac-power-return/blob/main/windows/Get-AcPowerReturnSupport.ps1">Read-only Windows compatibility probe</a></p>
 

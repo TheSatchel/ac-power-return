@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laptop Auto Power On After AC Loss | AC Power Return</title>
-  <meta name="description" content="Start a shut-down laptop automatically when AC power returns, with its battery installed. One-line Windows installation for HP OMEN and an experimental Linux ACPI helper.">
+  <title>Laptop Power On When AC Is Connected | AC Power Return</title>
+  <meta name="description" content="Set a laptop to turn on when the charger is connected after a shutdown. Check BIOS options, HP OMEN test results, and the experimental Linux ACPI wake helper.">
   <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/">
   <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/">
   <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:site_name" content="AC Power Return">
-  <meta property="og:title" content="Laptop Auto Power On After AC Loss | AC Power Return">
+  <meta property="og:title" content="Laptop Power On When AC Is Connected | AC Power Return">
   <meta property="og:description" content="Restore AC power to cold boot a shut-down HP OMEN laptop. One-line Windows setup and experimental Linux support.">
   <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/">
   <meta property="og:image" content="https://thesatchel.github.io/ac-power-return/assets/laptop-ac-power-return.png">
@@ -32,14 +32,22 @@
 </head>
 <body>
 <main>
-  <h1>Laptop auto power on after AC loss</h1>
-  <p>AC Power Return arms a cold boot when you shut down on battery. Reconnect the charger to start the laptop automatically.</p>
+  <h1>Laptop power on when AC is connected</h1>
+  <p>On compatible hardware, AC Power Return lets a shut-down laptop cold boot when AC power comes back, with the battery still installed.</p>
   <nav aria-label="Project links">
     <a href="#windows">Windows installation</a>
     <a href="#linux">Linux installation</a>
     <a href="https://github.com/TheSatchel/ac-power-return">GitHub</a>
     <a href="zh-cn/" lang="zh-CN">简体中文</a>
   </nav>
+  <section id="setup">
+    <h2>How to set a laptop to turn on after a power outage</h2>
+    <ol>
+      <li>Check the manufacturer’s firmware guide for <strong>Power On When AC Detected</strong>. Try that setting first if your model provides it.</li>
+      <li>If you only have <strong>State After G3</strong>, test by fully shutting down on battery and reconnecting the charger. The battery can keep the board powered enough to prevent a G3 transition.</li>
+      <li>If the laptop stays off, check the <a href="compatibility/">tested Windows board and BIOS</a> or try the <a href="#linux">Linux ACPI wake probe</a> to see which options apply to your machine.</li>
+    </ol>
+  </section>
   <section id="windows">
     <h2>Windows one-line install</h2>
     <p>Open 64-bit Windows PowerShell as Administrator. The bootstrap checks the release installer against its SHA-256 before running it.</p>

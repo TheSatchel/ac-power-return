@@ -48,6 +48,9 @@
   </ol>
   <p>在 Windows 可用 <code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code> 对照测试前后的启动时间。要确认是交流电触发的，接电必须是关机后唯一的操作。<a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail">微软完整关机说明</a></p>
 
+  <h2>停电一整晚，电池耗尽了怎么办</h2>
+  <p>交流唤醒计时器需要电池维持待机电路。若电池耗尽，机器可能进入 G3，来电后的行为就由厂商固件的复电策略决定。低电量自动关机可以在电池耗尽之前设置唤醒，并给待机电路留出电量。它能撑多久取决于机器和电池状态。</p>
+
   <h2>HP OMEN 暗影精灵如何设置</h2>
   <p>实测的 HP OMEN 17‑ck1007TX 使用 8A1A 主板、F.19 BIOS。普通 S5 关机后，接电不会开机。通过一次性 UEFI 启动，先设置交流电唤醒再进入 S5，接回充电器后可以冷启动。在经过验证的配置上，用桌面快捷方式进入这条关机流程。<a href="../#windows">Windows 一行安装</a> · <a href="https://github.com/TheSatchel/ac-power-return/blob/main/windows/Get-AcPowerReturnSupport.ps1">Windows 只读检测</a></p>
 
