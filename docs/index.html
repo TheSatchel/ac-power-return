@@ -38,7 +38,7 @@
   </nav>
   <h2>Install on Windows</h2>
   <p>Open 64-bit Windows PowerShell as Administrator. The command below checks the download against the release checksum before running it.</p>
-  <pre><code id="install">&amp; { param([int]$BatteryPercent=0) $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; &amp; ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }</code></pre>
+  <pre><code id="install">&amp; { param([int]$BatteryPercent=0); $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; &amp; ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }</code></pre>
   <button id="copy" type="button" hidden>Copy install command</button>
   <p>Use the desktop shortcut to shut down on battery and arm the next AC power-on. Append <code>-BatteryPercent 20</code> to opt into automatic shutdown on battery.</p>
   <h2>Hardware compatibility</h2>

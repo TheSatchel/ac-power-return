@@ -14,12 +14,12 @@ foreach ($file in Get-ChildItem (Join-Path $root 'windows') -Filter *.ps1) {
     $null = Assert-Parse $source $file.Name
 }
 
-$readme = [IO.File]::ReadAllText((Join-Path $root 'README.md'))
-$install = [regex]::Match($readme, '(?m)^& \{ param\([^\r\n]+$').Value
+$install = [IO.File]::ReadAllLines((Join-Path $root 'README.md')) |
+    Where-Object { $_.StartsWith('& { param(') } | Select-Object -First 1
 if (!$install) { throw 'The one-line installer is missing.' }
 $null = Assert-Parse "$install -BatteryPercent 20" 'README install command'
 
-$fakeInstaller = 'param([int]$BatteryPercent = 0) Write-Output $BatteryPercent'
+$fakeInstaller = 'param([int]$BatteryPercent = 0); Write-Output $BatteryPercent'
 $sha = [Security.Cryptography.SHA256]::Create()
 try { $fakeHash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($fakeInstaller))).Replace('-','') }
 finally { $sha.Dispose() }

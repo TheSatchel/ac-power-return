@@ -9,7 +9,7 @@
 以管理员身份打开 **64 位 Windows PowerShell**，运行：
 
 ```powershell
-& { param([int]$BatteryPercent=0) $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; & ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }
+& { param([int]$BatteryPercent=0); $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; & ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }
 ```
 
 命令下载固定版本的发行安装器，核对 SHA-256 后运行。如果需要在电池降到 20% 时自动关机并等待来电，在命令末尾追加 `-BatteryPercent 20`。请提前保存工作。默认只安装手动关机入口。
