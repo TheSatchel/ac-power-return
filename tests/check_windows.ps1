@@ -14,21 +14,39 @@ foreach ($file in Get-ChildItem (Join-Path $root 'windows') -Filter *.ps1) {
     $null = Assert-Parse $source $file.Name
 }
 
-$install = [IO.File]::ReadAllLines((Join-Path $root 'README.md')) |
-    Where-Object { $_.StartsWith('& { param(') } | Select-Object -First 1
-if (!$install) { throw 'The one-line installer is missing.' }
-$null = Assert-Parse "$install -BatteryPercent 20" 'README install command'
+$readme = [IO.File]::ReadAllLines((Join-Path $root 'README.md'))
+$url = 'https://thesatchel.github.io/ac-power-return/install.ps1'
+$install = $readme | Where-Object { $_ -eq "irm $url | iex" }
+$battery = $readme | Where-Object { $_.Contains($url) -and $_.EndsWith(' -BatteryPercent 20') }
+if (!$install -or !$battery) { throw 'The one-line installer commands are missing.' }
+$null = Assert-Parse $install 'README install command'
+$null = Assert-Parse $battery 'README 20 percent install command'
 
+$bootstrap = [IO.File]::ReadAllText((Join-Path $root 'docs/install.ps1'))
+$null = Assert-Parse $bootstrap 'installation bootstrap'
 $fakeInstaller = 'param([int]$BatteryPercent = 0); Write-Output $BatteryPercent'
 $sha = [Security.Cryptography.SHA256]::Create()
 try { $fakeHash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($fakeInstaller))).Replace('-','') }
 finally { $sha.Dispose() }
-function Invoke-WebRequest([string]$Uri, [switch]$UseBasicParsing, [string]$OutFile) {
+function Invoke-WebRequest {
+    [CmdletBinding()]
+    param([string]$Uri, [switch]$UseBasicParsing, [string]$OutFile)
     [IO.File]::WriteAllText($OutFile, $fakeInstaller, [Text.UTF8Encoding]::new($false))
 }
-$testCommand = [regex]::Replace($install, '(?<=Hash -ne '')[A-F0-9]{64}', $fakeHash)
-if ((& ([scriptblock]::Create($testCommand))) -ne 0) { throw 'Default installer option failed.' }
-if ((& ([scriptblock]::Create("$testCommand -BatteryPercent 20"))) -ne 20) { throw 'BatteryPercent forwarding failed.' }
+function Invoke-RestMethod([string]$Uri) {
+    if ($Uri -ne $url) { throw "Unexpected bootstrap URL: $Uri" }
+    return $bootstrap
+}
+
+try {
+    & ([scriptblock]::Create($install))
+    throw 'The bootstrap accepted a mismatched installer.'
+} catch {
+    if ($_.Exception.Message -ne 'Installer SHA-256 mismatch') { throw }
+}
+$bootstrap = [regex]::Replace($bootstrap, '(?<=\$expected = '')[A-F0-9]{64}', $fakeHash)
+if ((& ([scriptblock]::Create($install))) -ne 0) { throw 'Default installer option failed.' }
+if ((& ([scriptblock]::Create($battery))) -ne 20) { throw 'BatteryPercent forwarding failed.' }
 
 $watch = [IO.File]::ReadAllText((Join-Path $root 'windows/Watch-Battery.ps1'))
 $tree = Assert-Parse $watch 'battery monitor'
@@ -39,4 +57,4 @@ foreach ($item in @(@(0,0,20,$true),@(0,0,19,$true),@(0,0,21,$false),@(1,0,20,$f
     $sample = @{ACLineStatus=$item[0]; BatteryFlag=$item[1]; BatteryLifePercent=$item[2]}
     if ((Test-ShouldShutDown $sample) -ne $item[3]) { throw "Battery rule failed: $item" }
 }
-Write-Output 'Windows PowerShell syntax and 8 battery rules passed.'
+Write-Output 'Windows installer, checksum, and 8 battery rules passed.'

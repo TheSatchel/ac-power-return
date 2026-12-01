@@ -9,10 +9,16 @@
 以管理员身份打开 **64 位 Windows PowerShell**，运行：
 
 ```powershell
-& { param([int]$BatteryPercent=0); $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; & ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }
+irm https://thesatchel.github.io/ac-power-return/install.ps1 | iex
 ```
 
-命令下载固定版本的发行安装器，核对 SHA-256 后运行。如果需要在电池降到 20% 时自动关机并等待来电，在命令末尾追加 `-BatteryPercent 20`。请提前保存工作。默认只安装手动关机入口。
+[引导脚本](https://thesatchel.github.io/ac-power-return/install.ps1)会下载固定版本的安装器，核对 SHA-256 后运行。默认只安装手动关机入口。
+
+需要电池降到 20% 时自动关机并等待来电，改用下面这行。请提前保存工作。
+
+```powershell
+& ([scriptblock]::Create((irm https://thesatchel.github.io/ac-power-return/install.ps1))) -BatteryPercent 20
+```
 
 手动使用时，先拔掉充电器并保存工作，双击 **AC Power Return - Shut Down**，输入 `YES`。等待电脑完全关机后，再接回充电器。普通 Windows 关机不会设置下一次来电启动。
 

@@ -9,10 +9,16 @@
 Open **64-bit Windows PowerShell as Administrator** and run:
 
 ```powershell
-& { param([int]$BatteryPercent=0); $p=[IO.Path]::GetTempFileName(); try { Invoke-WebRequest -UseBasicParsing 'https://github.com/TheSatchel/ac-power-return/releases/download/v0.1.0/Install-AcPowerReturn.ps1' -OutFile $p; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'CA29335EB23655C2760B9668D212F3593953968CB78E85AB57D2676C548DFFF3') { throw 'Installer SHA-256 mismatch' }; & ([scriptblock]::Create([IO.File]::ReadAllText($p))) -BatteryPercent $BatteryPercent } finally { Remove-Item -LiteralPath $p } }
+irm https://thesatchel.github.io/ac-power-return/install.ps1 | iex
 ```
 
-The command downloads the versioned release installer and checks its SHA-256 before executing it. You can also [download and inspect the installer](https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0) first. For automatic shutdown at 20% on battery, append `-BatteryPercent 20` to the installation command. The monitor is opt-in and starts with Windows. Save your work when running on battery if you enable it.
+The [bootstrap script](https://thesatchel.github.io/ac-power-return/install.ps1) downloads the versioned release installer and checks its SHA-256 before running it. The default installation adds only the desktop shortcut.
+
+To opt into automatic shutdown at 20% on battery, use this command instead. Save your work when running on battery.
+
+```powershell
+& ([scriptblock]::Create((irm https://thesatchel.github.io/ac-power-return/install.ps1))) -BatteryPercent 20
+```
 
 To arm the next cold boot manually:
 
