@@ -2,7 +2,7 @@
 
 **Cold boot a powered-off laptop when AC power returns, with the battery still attached.** AC Power Return uses an ACPI wake alarm that waits for the return of mains power. The Windows helper was developed for the HP OMEN 17, where the existing Restore on AC Power Loss / State After G3 setting did not start the laptop after a normal shutdown with the battery connected.
 
-[Windows installation](#windows-one-line-install) · [Hardware compatibility](#compatibility) · [Linux installation](#linux-one-line-install-experimental) · [简体中文](README.zh-CN.md) · [Project site](https://thesatchel.github.io/ac-power-return/)
+[Windows installation](#windows-one-line-install) · [Hardware compatibility](#compatibility) · [Linux installation](#linux-one-line-install-experimental) · [简体中文](README.zh-CN.md) · [Project site](https://thesatchel.github.io/ac-power-return/) · [AC power-on troubleshooting](https://thesatchel.github.io/ac-power-return/guide/)
 
 ## Windows one-line install
 

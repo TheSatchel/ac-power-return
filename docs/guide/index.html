@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laptop Won't Turn On After AC Power Returns | Troubleshooting</title>
+  <meta name="description" content="Diagnose why Restore on AC Power Loss does not start a laptop with its battery installed. Compare S5 shutdown and G3 power loss, and check the HP OMEN or Linux ACPI wake path.">
+  <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/guide/">
+  <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Laptop Won't Turn On After AC Power Returns">
+  <meta property="og:description" content="Check S5, G3, and ACPI wake support when a laptop stays off after AC returns.">
+  <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/guide/">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main>
+  <h1>Laptop won't turn on after AC power returns</h1>
+  <p>If reconnecting the charger does not start your laptop, first check whether the firmware setting responds to total power loss or to the charger being connected while the battery is still supplying standby power.</p>
+  <nav aria-label="Guide links">
+    <a href="../">AC Power Return installation</a>
+    <a href="../zh-cn/guide/" lang="zh-CN">简体中文</a>
+    <a href="https://github.com/TheSatchel/ac-power-return">GitHub</a>
+  </nav>
+
+  <h2>Check S5 shutdown, S4 hibernation, and G3 power loss</h2>
+  <p>In S5, the OS session has ended and the next startup is a cold boot. In S4, the OS can resume the session saved to disk. G3 is mechanical off. On a laptop, disconnecting the charger may leave the board powered by the battery even after the OS has shut down. That is why a firmware setting called <strong>State After G3</strong> can be enabled while the laptop still stays off when you reconnect the charger.</p>
+  <p>Some systems provide a separate firmware setting called <strong>Power On When AC Detected</strong>. If your exact model has it, use the manufacturer’s instructions. <a href="https://learn.microsoft.com/en-us/windows/win32/power/system-power-states">Windows power state reference</a> · <a href="https://ftp.hp.com/pub/caps-softpaq/cmit/whitepapers/HPBIOSSetup.pdf#page=36">HP commercial BIOS reference</a></p>
+
+  <h2>Test the behavior on your own laptop</h2>
+  <ol>
+    <li>Save your work. Keep the battery installed and disconnect the charger.</li>
+    <li>On Windows, run <code>shutdown.exe /s /t 0</code> to test a full shutdown. Leave the lid in the same position.</li>
+    <li>Once the laptop is off, reconnect the charger without touching the power button. Check whether it starts a fresh session.</li>
+  </ol>
+  <p>For a Windows check after reconnecting, compare the startup time before and after the test with <code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code>. A new startup time, together with a test in which AC was the only trigger, helps establish the result. <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail">Full shutdown on Windows</a></p>
+
+  <h2>HP OMEN 17 and Windows</h2>
+  <p>On the tested HP OMEN 17-ck1007TX, board 8A1A with BIOS F.19, restoring AC after an ordinary S5 shutdown left the laptop off. It cold-booted after an ACPI alarm was armed before entering S5. Use the desktop shortcut for that shutdown path. The same board and firmware are required by the current Windows installer. <a href="../#windows">Install the Windows helper</a> · <a href="https://github.com/TheSatchel/ac-power-return/blob/main/windows/Get-AcPowerReturnSupport.ps1">Read-only Windows compatibility probe</a></p>
+
+  <h2>Linux ACPI wake alarm</h2>
+  <p>The Linux helper uses the kernel's ACPI Time and Alarm device. Run <code>~/.local/bin/ac-power-return probe</code>. Continue only if one device reports both <code>AC-and-DC-timers=1</code> and <code>S5-on-AC=1</code>. On that machine, arm the timer on battery, power off, and test whether reconnecting AC causes a cold boot. A driver or firmware shutdown path can clear the alarm. <a href="../#linux">Install the Linux helper</a> · <a href="https://www.kernel.org/doc/html/latest/admin-guide/abi-testing.html#abi-sys-bus-platform-devices-acpi000e-00-caps">Linux ACPI TAD reference</a></p>
+</main>
+</body>
+</html>

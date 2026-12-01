@@ -2,14 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://thesatchel.github.io/ac-power-return/</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/" />
   </url>
   <url>
     <loc>https://thesatchel.github.io/ac-power-return/zh-cn/</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/" />
+  </url>
+  <url>
+    <loc>https://thesatchel.github.io/ac-power-return/guide/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/guide/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/guide/" />
+  </url>
+  <url>
+    <loc>https://thesatchel.github.io/ac-power-return/zh-cn/guide/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/guide/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/guide/" />
   </url>
 </urlset>

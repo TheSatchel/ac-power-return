@@ -2,7 +2,7 @@
 
 保留电池，让已经完全关机的笔记本在恢复交流供电时自动冷启动。这个工具在 HP OMEN 暗影精灵 17 上实现了从 S5 关机来电开机，适合有定时断电的使用环境。
 
-[English](README.md) · [中文项目官网](https://thesatchel.github.io/ac-power-return/zh-cn/) · [GitHub 发布页](https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0)
+[English](README.md) · [中文项目官网](https://thesatchel.github.io/ac-power-return/zh-cn/) · [来电不开机排查](https://thesatchel.github.io/ac-power-return/zh-cn/guide/) · [GitHub 发布页](https://github.com/TheSatchel/ac-power-return/releases/tag/v0.1.0)
 
 ## Windows 一行安装
 

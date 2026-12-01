@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>笔记本来电不自动开机怎么排查 | AC Power Return</title>
+  <meta name="description" content="笔记本 BIOS 已打开来电自启，插回充电器还是不开机？了解 S5 关机、S4 休眠和 G3 完全断电，核对 HP OMEN 和 Linux ACPI 的来电唤醒能力。">
+  <link rel="canonical" href="https://thesatchel.github.io/ac-power-return/zh-cn/guide/">
+  <link rel="alternate" hreflang="en" href="https://thesatchel.github.io/ac-power-return/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thesatchel.github.io/ac-power-return/zh-cn/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://thesatchel.github.io/ac-power-return/guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="笔记本来电不自动开机怎么排查">
+  <meta property="og:description" content="检查电池留在机内时，笔记本关机后重新接电为什么不启动。">
+  <meta property="og:url" content="https://thesatchel.github.io/ac-power-return/zh-cn/guide/">
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<main>
+  <h1>笔记本来电不自动开机怎么排查</h1>
+  <p>如果 BIOS 已经打开「恢复供电自动开机」，接回充电器后电脑还是关着，先确认这项设置是响应主板完全掉电，还是支持电池仍在供电时插电开机。</p>
+  <nav aria-label="指南链接">
+    <a href="../">安装 AC Power Return</a>
+    <a href="../../guide/" lang="en">English</a>
+    <a href="https://github.com/TheSatchel/ac-power-return">GitHub</a>
+  </nav>
+
+  <h2>先确认电脑处于 S5、S4 还是 G3</h2>
+  <p>S5 是完整关机，下一次进入系统需要冷启动。S4 是休眠，系统会话保存在磁盘上，开机时还可以恢复。G3 则是主板失去待机供电的状态。笔记本拔掉充电器以后，内置电池仍可能给主板提供待机电源，因此开着 <strong>State After G3</strong> 也可能无法靠插电开机。</p>
+  <p>部分机型有单独的 <strong>Power On When AC Detected</strong>，用于检测插电后自动启动。如果你的机型有这项功能，可以按厂商手册配置。<a href="https://learn.microsoft.com/zh-cn/windows/win32/power/system-power-states">Windows 电源状态说明</a> · <a href="https://ftp.hp.com/pub/caps-softpaq/cmit/whitepapers/HPBIOSSetup.pdf#page=36">惠普商用 BIOS 手册</a></p>
+
+  <h2>怎么实测只接电能不能启动</h2>
+  <ol>
+    <li>保存工作。保留电池，拔掉充电器。</li>
+    <li>在 Windows 运行 <code>shutdown.exe /s /t 0</code> 完整关机，盖子保持原样。</li>
+    <li>等电源灯熄灭后，只接回充电器，全程不按电源键。观察电脑是否自己启动。</li>
+  </ol>
+  <p>在 Windows 可用 <code>(Get-CimInstance Win32_OperatingSystem).LastBootUpTime</code> 对照测试前后的启动时间。要确认是交流电触发的，接电必须是关机后唯一的操作。<a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail">微软完整关机说明</a></p>
+
+  <h2>HP OMEN 暗影精灵如何设置</h2>
+  <p>实测的 HP OMEN 17‑ck1007TX 使用 8A1A 主板、F.19 BIOS。普通 S5 关机后，接电不会开机。通过一次性 UEFI 启动，先设置交流电唤醒再进入 S5，接回充电器后可以冷启动。在经过验证的配置上，用桌面快捷方式进入这条关机流程。<a href="../#windows">Windows 一行安装</a> · <a href="https://github.com/TheSatchel/ac-power-return/blob/main/windows/Get-AcPowerReturnSupport.ps1">Windows 只读检测</a></p>
+
+  <h2>Linux 怎么检查 ACPI 来电唤醒</h2>
+  <p>安装后运行 <code>~/.local/bin/ac-power-return probe</code>。只有设备同时声明 <code>AC-and-DC-timers=1</code> 和 <code>S5-on-AC=1</code>，才使用实验入口。关机时内核或固件可能清除唤醒计时器，即使检测到支持，也需要在目标机器上验证。<a href="../#linux">Linux 一行安装</a> · <a href="https://www.kernel.org/doc/html/latest/admin-guide/abi-testing.html#abi-sys-bus-platform-devices-acpi000e-00-caps">Linux ACPI 接口说明</a></p>
+</main>
+</body>
+</html>
